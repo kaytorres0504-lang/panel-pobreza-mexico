@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Panel de Pobreza en México</title>
+  <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+
+  <script>
+    google.charts.load('current', {'packages':['corechart']});
+    google.charts.setOnLoadCallback(drawCharts);
+
+    function drawCharts() {
+
+      // 1. LINEAS
+      var data1 = google.visualization.arrayToDataTable([
+        ['Año','Pobreza %'],
+        ['2008',44.4],
+        ['2010',46.1],
+        ['2012',45.5],
+        ['2014',46.2],
+        ['2016',43.6],
+        ['2018',41.9]
+      ]);
+
+      var chart1 = new google.visualization.LineChart(document.getElementById('linea'));
+      chart1.draw(data1);
+
+      // 2. BARRAS
+      var data2 = google.visualization.arrayToDataTable([
+        ['Año','Pobreza extrema'],
+        ['2008',12.3],
+        ['2010',13.0],
+        ['2012',11.5],
+        ['2014',11.4],
+        ['2016',9.4],
+        ['2018',9.3]
+      ]);
+
+      var chart2 = new google.visualization.BarChart(document.getElementById('barras'));
+      chart2.draw(data2);
+
+      // 3. PASTEL
+      var data3 = google.visualization.arrayToDataTable([
+        ['Condición','Porcentaje'],
+        ['Pobreza',41.9],
+        ['Vulnerable',29.3],
+        ['No pobre',21.9],
+        ['Extrema',7.4]
+      ]);
+
+      var chart3 = new google.visualization.PieChart(document.getElementById('pastel'));
+      chart3.draw(data3);
+
+      // 4. COLUMNAS
+      var data4 = google.visualization.arrayToDataTable([
+        ['Carencia','%'],
+        ['Educación',16.9],
+        ['Salud',16.2],
+        ['Seguridad social',57.3],
+        ['Vivienda',11.1],
+        ['Servicios básicos',19.8],
+        ['Alimentación',20.4]
+      ]);
+
+      var chart4 = new google.visualization.ColumnChart(document.getElementById('columnas'));
+      chart4.draw(data4);
+
+      // 5. AREA
+      var data5 = google.visualization.arrayToDataTable([
+        ['Año','Millones'],
+        ['2008',49.5],
+        ['2010',52.8],
+        ['2012',53.3],
+        ['2014',55.3],
+        ['2016',53.4],
+        ['2018',52.4]
+      ]);
+
+      var chart5 = new google.visualization.AreaChart(document.getElementById('area'));
+      chart5.draw(data5);
+    }
+  </script>
+</head>
+
+<body>
+<h2>Panel de Indicadores de Pobreza en México</h2>
+
+<div id="linea" style="width:700px;height:400px;"></div>
+<div id="barras" style="width:700px;height:400px;"></div>
+<div id="pastel" style="width:700px;height:400px;"></div>
+<div id="columnas" style="width:700px;height:400px;"></div>
+<div id="area" style="width:700px;height:400px;"></div>
+
+</body>
+</html>
